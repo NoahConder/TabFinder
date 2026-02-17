@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+
+# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Generated images
+tab_images/*.png
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Claude Code
+.claude/
+
+# Internal docs
+gist_review.md
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Test scripts
+test_flow.sh

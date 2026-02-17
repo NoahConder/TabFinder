@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TabFinder - AI Tab Assistant</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #1e1e23;
+            color: #f0f0f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 3rem;
+            color: #50dc78;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8888a0;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #28282f;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #3c3c48;
+        }
+        .card h2 {
+            color: #64b4ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .card p {
+            color: #c8c8d2;
+            line-height: 1.6;
+        }
+        .instruments {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 1.5rem 0;
+        }
+        .instrument {
+            background: #32323a;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #3c3c48;
+            font-size: 1rem;
+        }
+        .instrument span {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 0.3rem;
+        }
+        .status {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            background: #1a3a1a;
+            color: #50dc78;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+        .footer {
+            margin-top: 2rem;
+            color: #5a5a6a;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TabFinder</h1>
+        <p class="subtitle">AI-Powered Guitar, Bass & Drum Tab Assistant</p>
+
+        <div class="card">
+            <h2>How It Works</h2>
+            <p>Call or text our number to find tabs for any song. TabFinder searches Songsterr's library
+               and sends you the tab link via SMS. You can search for specific songs or get personalized
+               recommendations based on your skill level and music taste.</p>
+        </div>
+
+        <div class="instruments">
+            <div class="instrument"><span>🎸</span> Guitar</div>
+            <div class="instrument"><span>🎸</span> Bass</div>
+            <div class="instrument"><span>🥁</span> Drums</div>
+        </div>
+
+        <div class="card">
+            <h2>Features</h2>
+            <p>
+                Search any song by title or artist<br>
+                Get tabs for guitar, bass, or drums<br>
+                Personalized song recommendations<br>
+                Remembers your preferences<br>
+                Works via voice call or SMS
+            </p>
+        </div>
+
+        <div class="status" id="status">Agent Running</div>
+
+        <p class="footer">Powered by SignalWire &amp; Songsterr</p>
+    </div>
+
+    <script>
+        fetch('/tabfinder').then(r => {
+            document.getElementById('status').textContent = r.ok ? 'Agent Running' : 'Agent Offline';
+            if (!r.ok) {
+                document.getElementById('status').style.background = '#3a1a1a';
+                document.getElementById('status').style.color = '#dc5050';
+            }
+        }).catch(() => {
+            document.getElementById('status').textContent = 'Agent Offline';
+            document.getElementById('status').style.background = '#3a1a1a';
+            document.getElementById('status').style.color = '#dc5050';
+        });
+    </script>
+</body>
+</html>
